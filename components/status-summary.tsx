@@ -1,11 +1,17 @@
+import { countTodo } from '@/libs/data';
 import SummararyCard from './summary-card';
 
-export default function StatusSummary() {
+type todoListProps = {
+  excludeAction?: string[];
+}
+
+export default async  function StatusSummary() {
+  const {completed, pending} = await countTodo();
   return (
     <>
-      <SummararyCard title="Total" amount={10} />
-      <SummararyCard title="Completed" amount={6} />
-      <SummararyCard title="Pending" amount={4} />
+      <SummararyCard title="Total" amount={completed + pending} />
+      <SummararyCard title="Completed" amount={completed} />
+      <SummararyCard title="Pending" amount={pending} />
     </>
   );
 }

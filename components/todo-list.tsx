@@ -1,30 +1,24 @@
+import { fetchLatestTodo } from '@/libs/data';
 import TodoItem from './todo-item';
 
 type TodoListProps = {
   excludeAction?: boolean;
+  limit?: number;
+  search?: string;
 };
 
-export default function TodoList({ excludeAction = false }: TodoListProps) {
+export default async function TodoList({ 
+  excludeAction = false,
+  limit,
+  search
+}: TodoListProps) {
+  const todos = await fetchLatestTodo({ limit, search });
+
   return (
     <div>
-      <TodoItem
-        id="a"
-        title="test"
-        status="completed"
-        excludeAction={excludeAction}
-      />
-      <TodoItem
-        id="aa"
-        title="test1"
-        status="completed"
-        excludeAction={excludeAction}
-      />
-      <TodoItem
-        id="aaa"
-        title="test2"
-        status="pending"
-        excludeAction={excludeAction}
-      />
+      {todos.map((todo) => (
+        <TodoItem key={todo.id} {...todo} excludeAction={excludeAction} />
+      ))}
     </div>
   );
 }
